@@ -9,9 +9,18 @@
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-PibboBubbleFlow.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-PibboBubbleFlow.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1584BB4FAF7A494EB503D1D5 /* Solway-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 540B0872CA3745EEACBF8BCF /* Solway-ExtraBold.ttf */; };
+		476CABA2883E4D2D9E55B6FB /* Solway-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7263720D064540FEA95027F0 /* Solway-Medium.ttf */; };
+		4A66137378B84CFEB1DC00CA /* Solway-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8368B8BEFA8C42ADA27CAF46 /* Solway-Regular.ttf */; };
+		64C0A23B46AE4B6E99058A8D /* Solway-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2305BBBE64114CF685A76F9C /* Solway-Bold.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		9DC8261AEB94EF2EF2506EFD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		D1CC6E7E2ECC5F52006DA163 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1CC6E7D2ECC5F52006DA163 /* AVKit.framework */; };
+		D1CC6E802ECC5F59006DA163 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1CC6E7F2ECC5F59006DA163 /* AudioToolbox.framework */; };
+		D1CC6E822ECC5F61006DA163 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1CC6E812ECC5F61006DA163 /* AVFoundation.framework */; };
+		D1CC6E842ECDAF3A006DA163 /* super-splendid-story-252071.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D1CC6E832ECDAF3A006DA163 /* super-splendid-story-252071.mp3 */; };
+		E4EEC4F2337B4A0B824657E4 /* Solway-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1FC90F5AC9044FEE8586385A /* Solway-Light.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,11 +28,20 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = PibboBubbleFlow/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = PibboBubbleFlow/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = PibboBubbleFlow/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1FC90F5AC9044FEE8586385A /* Solway-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Solway-Light.ttf"; path = "../assets/fonts/Solway-Light.ttf"; sourceTree = "<group>"; };
+		2305BBBE64114CF685A76F9C /* Solway-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Solway-Bold.ttf"; path = "../assets/fonts/Solway-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-PibboBubbleFlow.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PibboBubbleFlow.debug.xcconfig"; path = "Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow.debug.xcconfig"; sourceTree = "<group>"; };
+		540B0872CA3745EEACBF8BCF /* Solway-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Solway-ExtraBold.ttf"; path = "../assets/fonts/Solway-ExtraBold.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-PibboBubbleFlow.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PibboBubbleFlow.release.xcconfig"; path = "Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-PibboBubbleFlow.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PibboBubbleFlow.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7263720D064540FEA95027F0 /* Solway-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Solway-Medium.ttf"; path = "../assets/fonts/Solway-Medium.ttf"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = PibboBubbleFlow/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = PibboBubbleFlow/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8368B8BEFA8C42ADA27CAF46 /* Solway-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Solway-Regular.ttf"; path = "../assets/fonts/Solway-Regular.ttf"; sourceTree = "<group>"; };
+		D1CC6E7D2ECC5F52006DA163 /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVKit.framework; path = System/Library/Frameworks/AVKit.framework; sourceTree = SDKROOT; };
+		D1CC6E7F2ECC5F59006DA163 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		D1CC6E812ECC5F61006DA163 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		D1CC6E832ECDAF3A006DA163 /* super-splendid-story-252071.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "super-splendid-story-252071.mp3"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -32,6 +50,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1CC6E822ECC5F61006DA163 /* AVFoundation.framework in Frameworks */,
+				D1CC6E802ECC5F59006DA163 /* AudioToolbox.framework in Frameworks */,
+				D1CC6E7E2ECC5F52006DA163 /* AVKit.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-PibboBubbleFlow.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -54,6 +75,9 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				D1CC6E812ECC5F61006DA163 /* AVFoundation.framework */,
+				D1CC6E7F2ECC5F59006DA163 /* AudioToolbox.framework */,
+				D1CC6E7D2ECC5F52006DA163 /* AVKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-PibboBubbleFlow.a */,
 			);
@@ -75,6 +99,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				D88087A566E940F68A8C9629 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -96,6 +121,19 @@
 				5709B34CF0A7D63546082F79 /* Pods-PibboBubbleFlow.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		D88087A566E940F68A8C9629 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2305BBBE64114CF685A76F9C /* Solway-Bold.ttf */,
+				540B0872CA3745EEACBF8BCF /* Solway-ExtraBold.ttf */,
+				1FC90F5AC9044FEE8586385A /* Solway-Light.ttf */,
+				7263720D064540FEA95027F0 /* Solway-Medium.ttf */,
+				8368B8BEFA8C42ADA27CAF46 /* Solway-Regular.ttf */,
+				D1CC6E832ECDAF3A006DA163 /* super-splendid-story-252071.mp3 */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -160,7 +198,13 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				D1CC6E842ECDAF3A006DA163 /* super-splendid-story-252071.mp3 in Resources */,
 				9DC8261AEB94EF2EF2506EFD /* PrivacyInfo.xcprivacy in Resources */,
+				64C0A23B46AE4B6E99058A8D /* Solway-Bold.ttf in Resources */,
+				1584BB4FAF7A494EB503D1D5 /* Solway-ExtraBold.ttf in Resources */,
+				E4EEC4F2337B4A0B824657E4 /* Solway-Light.ttf in Resources */,
+				476CABA2883E4D2D9E55B6FB /* Solway-Medium.ttf in Resources */,
+				4A66137378B84CFEB1DC00CA /* Solway-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -191,9 +235,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -230,9 +278,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PibboBubbleFlow/Pods-PibboBubbleFlow-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -273,7 +325,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlow;
 				PRODUCT_NAME = PibboBubbleFlow;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -300,7 +352,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlow;
 				PRODUCT_NAME = PibboBubbleFlow;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -376,10 +428,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -448,10 +497,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

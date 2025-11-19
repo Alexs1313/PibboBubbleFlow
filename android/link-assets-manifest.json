@@ -1,0 +1,25 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Solway-Bold.ttf",
+      "sha1": "bcf1783f4d1cfbf964118605ed36672bc770b6b2"
+    },
+    {
+      "path": "assets/fonts/Solway-ExtraBold.ttf",
+      "sha1": "74879181ddd6ca35bf16dd904a2efcf4f56bc21d"
+    },
+    {
+      "path": "assets/fonts/Solway-Light.ttf",
+      "sha1": "69735550e04303d581006df630a089f63f07b46b"
+    },
+    {
+      "path": "assets/fonts/Solway-Medium.ttf",
+      "sha1": "103a5078eac99562601970df6f8295948180e980"
+    },
+    {
+      "path": "assets/fonts/Solway-Regular.ttf",
+      "sha1": "eade525e1c0830cfc333390ba9f34c6e4f991ebb"
+    }
+  ]
+}
