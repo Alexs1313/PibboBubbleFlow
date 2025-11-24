@@ -90,26 +90,27 @@ const PibboBubbleFlowSettings = () => {
 
         <PibboBubbleFlowGradientContainer>
           <View style={styles.bubbleFlowGradContainer}>
-            <View style={styles.bubbleFlowButtonRow}>
-              <Text style={styles.bubbleFlowSubText}>MUSIC</Text>
-
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={() =>
-                  toggleBubbleFlowBgMusic(!isEnabledBubbleFlowBgMusic)
-                }
-              >
-                {isEnabledBubbleFlowBgMusic ? (
-                  <Image
-                    source={require('../../assets/images/bubbleflowonnot.png')}
-                  />
-                ) : (
-                  <Image
-                    source={require('../../assets/images/bubbleflowoffnot.png')}
-                  />
-                )}
-              </TouchableOpacity>
-            </View>
+            {Platform.OS === 'ios' && (
+              <View style={styles.bubbleFlowButtonRow}>
+                <Text style={styles.bubbleFlowSubText}>MUSIC</Text>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() =>
+                    toggleBubbleFlowBgMusic(!isEnabledBubbleFlowBgMusic)
+                  }
+                >
+                  {isEnabledBubbleFlowBgMusic ? (
+                    <Image
+                      source={require('../../assets/images/bubbleflowonnot.png')}
+                    />
+                  ) : (
+                    <Image
+                      source={require('../../assets/images/bubbleflowoffnot.png')}
+                    />
+                  )}
+                </TouchableOpacity>
+              </View>
+            )}
 
             <View style={styles.bubbleFlowButtonRow}>
               <Text style={styles.bubbleFlowSubText}>VIBRATION</Text>
@@ -253,6 +254,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Solway-ExtraBold',
     color: '#570FB8',
     marginBottom: 25,
+    textAlign: 'center',
   },
   bubbleFlowModalButtons: {
     flexDirection: 'row',

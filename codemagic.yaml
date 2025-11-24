@@ -4,16 +4,16 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: PibboBubbleFlowAPIKey
+      app_store_connect: PibboBubbleFlowNewAPIKey
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.PibboBubbleFlow
+        bundle_identifier: com.PibboBubbleFlowNew
       vars:
-        BUNDLE_ID: com.PibboBubbleFlow
+        BUNDLE_ID: com.PibboBubbleFlowNew
         XCODE_WORKSPACE: PibboBubbleFlow.xcworkspace
         XCODE_SCHEME: PibboBubbleFlow
-        APP_STORE_APPLE_ID: 6755473400
+        APP_STORE_APPLE_ID: 6755676850
     scripts:
       - name: Install npm dependencies
         script: |

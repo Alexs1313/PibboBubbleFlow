@@ -144,14 +144,14 @@ const PibboBubbleFlowGame = () => {
       toValue: 1,
       speed: 4,
       bounciness: 14,
-      useNativeDriver: true,
+      useNativeDriver: false,
     }).start();
 
     Animated.timing(animatedY, {
       toValue: height + 120,
       duration: 2500,
       easing: Easing.linear,
-      useNativeDriver: true,
+      useNativeDriver: false,
     }).start(() => bubbleFlowRemoveBubble(id));
   };
 
@@ -265,7 +265,7 @@ const PibboBubbleFlowGame = () => {
           </PibboBubbleFlowGradientContainer>
 
           <PibboBubbleFlowGradientContainer
-            containerWidth={'40%'}
+            containerWidth={'43%'}
             borders={7}
             propStyle={styles.bubbleFlowCounterProp}
             innerBorders={5}
@@ -319,7 +319,7 @@ const PibboBubbleFlowGame = () => {
         </View>
 
         <PibboBubbleFlowGradientContainer
-          containerWidth={'28%'}
+          containerWidth={'30%'}
           borders={7}
           innerBorders={5}
           colors={['#03F5FE', '#FFFFFF', '#029398']}
@@ -413,14 +413,14 @@ const PibboBubbleFlowGame = () => {
                 <PibboBubbleFlowButton
                   btnText="CONTINUE"
                   onPress={() => setBubbleFlowPaused(false)}
-                  buttonWidth="60%"
+                  buttonWidth="63%"
                   buttonHeight={70}
                 />
 
                 <PibboBubbleFlowButton
                   btnText="RESTART"
                   onPress={bubbleFlowRestartLevel}
-                  buttonWidth="60%"
+                  buttonWidth="63%"
                   buttonHeight={70}
                 />
               </View>
@@ -428,8 +428,8 @@ const PibboBubbleFlowGame = () => {
             <View style={styles.bubbleFlowModalHomeSpacer} />
             <PibboBubbleFlowButton
               btnText="HOME"
-              onPress={() => navigation.goBack()}
-              buttonWidth="46%"
+              onPress={() => navigation.popToTop()}
+              buttonWidth="48%"
               buttonHeight={70}
             />
           </View>
@@ -557,7 +557,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   bubbleFlowCounterText: {
-    fontSize: 16,
+    fontSize: 13,
     color: '#570FB8',
     fontFamily: 'Solway-Medium',
   },

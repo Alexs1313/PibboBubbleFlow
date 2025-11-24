@@ -325,7 +325,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlow;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlowNew;
 				PRODUCT_NAME = PibboBubbleFlow;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -352,7 +352,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlow;
+				PRODUCT_BUNDLE_IDENTIFIER = com.PibboBubbleFlowNew;
 				PRODUCT_NAME = PibboBubbleFlow;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

@@ -72,6 +72,7 @@ Play calmly and control your flow.`}
                 : 'start'
             }
             onPress={handleNextBubbleSlide}
+            buttonWidth={'60%'}
           />
         </View>
       </ScrollView>

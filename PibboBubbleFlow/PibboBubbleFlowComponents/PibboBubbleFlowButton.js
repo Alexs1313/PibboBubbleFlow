@@ -5,7 +5,7 @@ const PibboBubbleFlowButton = ({
   onPress,
   btnText,
   buttonHeight = 70,
-  buttonWidth = '50%',
+  buttonWidth = '55%',
   buttonColors = ['#38E54D', '#C2FF78', '#2192FF'],
   buttonBorders = ['#03F5FE', '#FFFFFF', '#029398'],
   buttonTextColor = '#570FB8',
@@ -47,7 +47,7 @@ const PibboBubbleFlowButton = ({
           >
             <Text
               style={{
-                fontSize: 24,
+                fontSize: 21,
                 color: buttonTextColor,
                 fontFamily: 'Solway-ExtraBold',
                 textTransform: 'uppercase',
