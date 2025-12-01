@@ -8,11 +8,11 @@ import {
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../PibboBubbleFlowComponents/PibboBubbleFlowButton';
-import PibboBubbleFlowGradientContainer from '../PibboBubbleFlowComponents/PibboBubbleFlowGradientContainer';
-import PibboBubbleFlowWrap from '../PibboBubbleFlowComponents/PibboBubbleFlowWrap';
+import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
+import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
+import PibboBubbleFlowWrap from '../Pibbobubblecmpnts/PibboBubbleFlowWrap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useStore } from '../PibboBubbleFlowMusicStore.js/pibboBubbleFlowMusicContext';
+import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
 import { useCallback, useState } from 'react';
 import { BlurView } from '@react-native-community/blur';
 

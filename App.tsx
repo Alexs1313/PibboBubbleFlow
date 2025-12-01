@@ -1,8 +1,8 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { ContextProvider } from './PibboBubbleFlow/PibboBubbleFlowMusicStore.js/pibboBubbleFlowMusicContext';
-import PibboBubbleFlowLoader from './PibboBubbleFlow/PibboBubbleFlowComponents/PibboBubbleFlowLoader';
-import PibboBubbleFlowAppNav from './PibboBubbleFlow/PibboBubbleFlowNavigation/PibboBubbleFlowAppNav';
+import { ContextProvider } from './PibboBubbleFlowScr/Pibbobubblemsstr/pibboBubbleFlowMusicContext';
+import PibboBubbleFlowLoader from './PibboBubbleFlowScr/Pibbobubblecmpnts/PibboBubbleFlowLoader';
+import PibboBubbleFlowAppNav from './PibboBubbleFlowScr/Pibbobubblenvgtn/PibboBubbleFlowAppNav';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);

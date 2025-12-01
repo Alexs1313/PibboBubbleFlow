@@ -7,9 +7,9 @@ import {
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../PibboBubbleFlowComponents/PibboBubbleFlowButton';
+import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useStore } from '../PibboBubbleFlowMusicStore.js/pibboBubbleFlowMusicContext';
+import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
 import { useCallback, useEffect, useState } from 'react';
 import Sound from 'react-native-sound';
 

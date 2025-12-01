@@ -7,9 +7,9 @@ import {
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../PibboBubbleFlowComponents/PibboBubbleFlowButton';
-import PibboBubbleFlowGradientContainer from '../PibboBubbleFlowComponents/PibboBubbleFlowGradientContainer';
-import PibboBubbleFlowWrap from '../PibboBubbleFlowComponents/PibboBubbleFlowWrap';
+import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
+import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
+import PibboBubbleFlowWrap from '../Pibbobubblecmpnts/PibboBubbleFlowWrap';
 
 const { height } = Dimensions.get('window');
 

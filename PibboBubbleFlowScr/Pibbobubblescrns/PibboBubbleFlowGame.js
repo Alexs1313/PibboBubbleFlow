@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-import PibboBubbleFlowButton from '../PibboBubbleFlowComponents/PibboBubbleFlowButton';
+import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
 import {
   useFocusEffect,
   useNavigation,
@@ -23,8 +23,8 @@ import {
   ScrollView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PibboBubbleFlowGradientContainer from '../PibboBubbleFlowComponents/PibboBubbleFlowGradientContainer';
-import { useStore } from '../PibboBubbleFlowMusicStore.js/pibboBubbleFlowMusicContext';
+import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
+import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
 import Orientation from 'react-native-orientation-locker';
 import { BlurView } from '@react-native-community/blur';
 import {
@@ -37,7 +37,7 @@ import {
   bubbleFlowStaticHeart,
   bubbleFlowStaticHeartGray,
   bubbleFlowStaticClock,
-} from '../PibboBubbleFlowData.js/pibboBubbleFlowGameData';
+} from '../Pibbobubbledta/pibboBubbleFlowGameData';
 
 const { height, width } = Dimensions.get('window');
 

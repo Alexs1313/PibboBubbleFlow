@@ -8,8 +8,8 @@ import {
 } from 'react-native';
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../PibboBubbleFlowComponents/PibboBubbleFlowButton';
-import PibboBubbleFlowGradientContainer from '../PibboBubbleFlowComponents/PibboBubbleFlowGradientContainer';
+import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
+import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
 
 const { height } = Dimensions.get('window');
 
