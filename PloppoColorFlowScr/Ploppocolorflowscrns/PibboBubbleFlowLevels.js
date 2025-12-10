@@ -6,47 +6,14 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
+  ImageBackground,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PibboBubbleFlowWrap from '../Pibbobubblecmpnts/PibboBubbleFlowWrap';
-import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
+import PibboBubbleFlowWrap from '../Ploppocolorflowcmpnts/PibboBubbleFlowWrap';
+import PibboBubbleFlowGradientContainer from '../Ploppocolorflowcmpnts/PibboBubbleFlowGradientContainer';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-
+import { bubbleFlowLevelData } from '../Ploppocolorflowcnsts/ploppocolorflowlvls';
 const { height } = Dimensions.get('window');
-
-const bubbleFlowLevelData = {
-  1: {
-    bubble: require('../../assets/images/bubbleflowbubble1.png'),
-    title: 'Green Bubble – “Pulse”',
-    text: 'Pulse is the calmest bubble in the forests. It moves slowly and teaches the rhythm of the flow.',
-  },
-  2: {
-    bubble: require('../../assets/images/bubbleflowbubble2.png'),
-    title: 'Purple Bubble - “Plerra”',
-    text: 'Plerra appears where silence prevails. They say that it appears at the junction of the world of thoughts and dreams.',
-  },
-  3: {
-    bubble: require('../../assets/images/bubbleflowbubble3.png'),
-    title: 'Orange Bubble - “Pyrrha”',
-    text: 'Pyrrha is warm and energetic. It brings a light wave and makes you move forward faster.',
-  },
-  4: {
-    bubble: require('../../assets/images/bubbleflowbubble4.png'),
-    title: 'Yellow Bubble - “Pelma”',
-    text: 'Pelma shines inside like a little sun. It loves order and always helps to find balance.',
-  },
-  5: {
-    bubble: require('../../assets/images/bubbleflowbubble5.png'),
-    title: 'Blue Bubble - “Plume”',
-    text: 'Plume is born from drops of sky. It is light, cold and calm, like the morning wind.',
-  },
-  6: {
-    bubble: require('../../assets/images/bubbleflowbubble6.png'),
-    title: 'Pink Bubble - “Pinara”',
-    text: 'Pinara is the rarest. She only appears when the player is already feeling the flow of the game.',
-  },
-};
 
 const PibboBubbleFlowLevels = () => {
   const navigation = useNavigation();
@@ -54,11 +21,13 @@ const PibboBubbleFlowLevels = () => {
 
   useFocusEffect(
     useCallback(() => {
-      const loadLevel = async () => {
-        const saved = await AsyncStorage.getItem('pibbo_opened_level');
-        if (saved) setBubbleFlowOpenedLevel(Number(saved));
+      const loadOpenedLevel = async () => {
+        const savedLevelsData = await AsyncStorage.getItem(
+          'pibbo_opened_level',
+        );
+        if (savedLevelsData) setBubbleFlowOpenedLevel(Number(savedLevelsData));
       };
-      loadLevel();
+      loadOpenedLevel();
     }, []),
   );
 
@@ -101,16 +70,21 @@ const PibboBubbleFlowLevels = () => {
                       </View>
                     </View>
 
-                    <PibboBubbleFlowButton
-                      btnText="PLAY"
+                    <TouchableOpacity
                       onPress={() =>
                         navigation.navigate('PibboBubbleFlowGame', {
                           level: level,
                         })
                       }
-                      buttonWidth="100%"
-                      buttonHeight={55}
-                    />
+                      activeOpacity={0.6}
+                    >
+                      <ImageBackground
+                        source={require('../../assets/images/customSmallBtn.png')}
+                        style={styles.bubbleflowbtn}
+                      >
+                        <Text style={styles.bubbleflowbtntext}>START</Text>
+                      </ImageBackground>
+                    </TouchableOpacity>
                   </View>
                 ) : (
                   <View
@@ -200,6 +174,20 @@ const styles = StyleSheet.create({
     color: '#570FB8',
     fontFamily: 'Solway-ExtraBold',
     width: '70%',
+  },
+
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
+  },
+  bubbleflowbtn: {
+    width: 197,
+    height: 66,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
   },
 });
 

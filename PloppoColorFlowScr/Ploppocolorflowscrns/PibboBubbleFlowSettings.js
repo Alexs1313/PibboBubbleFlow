@@ -1,6 +1,7 @@
 import {
   Dimensions,
   Image,
+  ImageBackground,
   Platform,
   StyleSheet,
   Text,
@@ -8,11 +9,10 @@ import {
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
-import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
-import PibboBubbleFlowWrap from '../Pibbobubblecmpnts/PibboBubbleFlowWrap';
+import PibboBubbleFlowGradientContainer from '../Ploppocolorflowcmpnts/PibboBubbleFlowGradientContainer';
+import PibboBubbleFlowWrap from '../Ploppocolorflowcmpnts/PibboBubbleFlowWrap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
+import { useStore } from '../Ploppocolorflowsstr/pibboBubbleFlowMusicContext';
 import { useCallback, useState } from 'react';
 import { BlurView } from '@react-native-community/blur';
 
@@ -32,17 +32,19 @@ const PibboBubbleFlowSettings = () => {
 
   useFocusEffect(
     useCallback(() => {
-      const checkProgress = async () => {
-        const opened = await AsyncStorage.getItem('pibbo_opened_level');
-        const pearls = await AsyncStorage.getItem('pibbo_pearls');
-        const lives = await AsyncStorage.getItem('pibbo_extralife');
-        const freeze = await AsyncStorage.getItem('pibbo_freeze');
+      const checkGameProgress = async () => {
+        const isOpenedBubbleLevel = await AsyncStorage.getItem(
+          'pibbo_opened_level',
+        );
+        const bubblePearls = await AsyncStorage.getItem('pibbo_pearls');
+        const bubbleExtraLife = await AsyncStorage.getItem('pibbo_extralife');
+        const bubbleFreeze = await AsyncStorage.getItem('pibbo_freeze');
 
         if (
-          (!opened || opened === '1') &&
-          (!pearls || pearls === '0') &&
-          (!lives || lives === '0') &&
-          (!freeze || freeze === '0')
+          (!isOpenedBubbleLevel || isOpenedBubbleLevel === '1') &&
+          (!bubblePearls || bubblePearls === '0') &&
+          (!bubbleExtraLife || bubbleExtraLife === '0') &&
+          (!bubbleFreeze || bubbleFreeze === '0')
         ) {
           setIsResetDisabled(true);
         } else {
@@ -50,18 +52,18 @@ const PibboBubbleFlowSettings = () => {
         }
       };
 
-      checkProgress();
+      checkGameProgress();
     }, []),
   );
 
-  const toggleBubbleFlowBgMusic = async value => {
-    await AsyncStorage.setItem('bubbleflowbgmusic', JSON.stringify(value));
-    setIsEnabledBubbleFlowBgMusic(value);
+  const toggleBubbleFlowBgMusic = async musValue => {
+    await AsyncStorage.setItem('bubbleflowbgmusic', JSON.stringify(musValue));
+    setIsEnabledBubbleFlowBgMusic(musValue);
   };
 
-  const toggleBubbleFlowVibration = async value => {
-    await AsyncStorage.setItem('bubbleflowvibration', JSON.stringify(value));
-    setIsEnabledBubbleFlowVibration(value);
+  const toggleBubbleFlowVibration = async vibValue => {
+    await AsyncStorage.setItem('bubbleflowvibration', JSON.stringify(vibValue));
+    setIsEnabledBubbleFlowVibration(vibValue);
   };
 
   const resetBubbleFlowProgress = async () => {
@@ -112,7 +114,7 @@ const PibboBubbleFlowSettings = () => {
               </View>
             )}
 
-            <View style={styles.bubbleFlowButtonRow}>
+            <View style={[styles.bubbleFlowButtonRow, { marginBottom: 0 }]}>
               <Text style={styles.bubbleFlowSubText}>VIBRATION</Text>
 
               <TouchableOpacity
@@ -132,29 +134,25 @@ const PibboBubbleFlowSettings = () => {
                 )}
               </TouchableOpacity>
             </View>
-
-            <PibboBubbleFlowButton
-              btnText={'RESET PROGRESS'}
-              onPress={() => {
-                if (!isResetDisabled) setShowResetModal(true);
-              }}
-              buttonWidth="100%"
-              buttonHeight={56}
-              buttonColors={
-                isResetDisabled
-                  ? ['#606060', '#606060']
-                  : ['#C50000', '#5F0000']
-              }
-              buttonTextColor={isResetDisabled ? '#FFFFFF75' : '#FFFFFF'}
-              disabled={isResetDisabled}
-              buttonBorders={
-                isResetDisabled
-                  ? ['#606060', '#606060']
-                  : ['#03F5FE', '#FFFFFF', '#029398']
-              }
-            />
           </View>
         </PibboBubbleFlowGradientContainer>
+        <TouchableOpacity
+          onPress={() => {
+            if (!isResetDisabled) setShowResetModal(true);
+          }}
+          activeOpacity={0.6}
+        >
+          <ImageBackground
+            source={
+              isResetDisabled
+                ? require('../../assets/images/resetButtonDisabled.png')
+                : require('../../assets/images/resetButton.png')
+            }
+            style={styles.bubbleflowbtn}
+          >
+            <Text style={styles.bubbleflowbtntext}>RESET PROGRESS</Text>
+          </ImageBackground>
+        </TouchableOpacity>
 
         {showResetModal && (
           <View style={styles.bubbleFlowModalOverlay}>
@@ -171,25 +169,28 @@ const PibboBubbleFlowSettings = () => {
                 <Text style={styles.bubbleFlowModalTitle}>Reset progress?</Text>
 
                 <View style={styles.bubbleFlowModalButtons}>
-                  <PibboBubbleFlowButton
-                    btnText="RESET"
-                    buttonWidth="45%"
-                    buttonHeight={70}
+                  <TouchableOpacity
                     onPress={() => resetBubbleFlowProgress()}
-                    buttonColors={['#A60000', '#5A0000']}
-                    buttonBorders={['#03F5FE', '#FFFFFF', '#029398']}
-                    buttonTextColor="#FFFFFF"
-                  />
-
-                  <PibboBubbleFlowButton
-                    btnText="CANCEL"
-                    buttonWidth="45%"
-                    buttonHeight={70}
+                    activeOpacity={0.6}
+                  >
+                    <ImageBackground
+                      source={require('../../assets/images/resetButtonConfirm.png')}
+                      style={styles.bubbleflowsmallbtn}
+                    >
+                      <Text style={styles.bubbleflowbtntext}>RESET</Text>
+                    </ImageBackground>
+                  </TouchableOpacity>
+                  <TouchableOpacity
                     onPress={() => setShowResetModal(false)}
-                    buttonColors={['#00F2FF', '#7CFF81']}
-                    buttonBorders={['#03F5FE', '#FFFFFF', '#029398']}
-                    buttonTextColor="#570FB8"
-                  />
+                    activeOpacity={0.6}
+                  >
+                    <ImageBackground
+                      source={require('../../assets/images/customShareBtn.png')}
+                      style={styles.bubbleflowsmallbtn}
+                    >
+                      <Text style={styles.bubbleflowbtntext}>CANCEL</Text>
+                    </ImageBackground>
+                  </TouchableOpacity>
                 </View>
               </View>
             </PibboBubbleFlowGradientContainer>
@@ -267,6 +268,25 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+  },
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
+  },
+  bubbleflowbtn: {
+    width: 297,
+    height: 82,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  bubbleflowsmallbtn: {
+    width: 143,
+    height: 69,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
   },
 });
 

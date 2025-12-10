@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PibboBubbleFlowWrap from '../Pibbobubblecmpnts/PibboBubbleFlowWrap';
-import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
+import PibboBubbleFlowWrap from '../Ploppocolorflowcmpnts/PibboBubbleFlowWrap';
+import PibboBubbleFlowGradientContainer from '../Ploppocolorflowcmpnts/PibboBubbleFlowGradientContainer';
 import { useNavigation } from '@react-navigation/native';
 import {
   View,
@@ -11,6 +10,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
+  ImageBackground,
 } from 'react-native';
 
 const { height } = Dimensions.get('window');
@@ -26,17 +26,17 @@ const PibboBubbleFlowShop = () => {
   const [bubbleFlowFreezeCount, setBubbleFlowFreezeCount] = useState(0);
 
   useEffect(() => {
-    const load = async () => {
-      const p = await AsyncStorage.getItem('pibbo_pearls');
-      const l = await AsyncStorage.getItem('pibbo_extralife');
-      const f = await AsyncStorage.getItem('pibbo_freeze');
+    const loadSavedData = async () => {
+      const savedPearls = await AsyncStorage.getItem('pibbo_pearls');
+      const savedLives = await AsyncStorage.getItem('pibbo_extralife');
+      const savedFreeze = await AsyncStorage.getItem('pibbo_freeze');
 
-      if (p) setBubbleFlowPearls(Number(p));
-      if (l) setBubbleFlowExtraLives(Number(l));
-      if (f) setBubbleFlowFreezeCount(Number(f));
+      if (savedPearls) setBubbleFlowPearls(Number(savedPearls));
+      if (savedLives) setBubbleFlowExtraLives(Number(savedLives));
+      if (savedFreeze) setBubbleFlowFreezeCount(Number(savedFreeze));
     };
 
-    load();
+    loadSavedData();
   }, []);
 
   const bubbleFlowSaveAll = async (p, l, f) => {
@@ -58,12 +58,12 @@ const PibboBubbleFlowShop = () => {
 
   const bubbleFlowBuyFreeze = () => {
     if (bubbleFlowPearls >= 7) {
-      const newPearls = bubbleFlowPearls - 7;
-      const newFreeze = bubbleFlowFreezeCount + 1;
+      const newBubblePearls = bubbleFlowPearls - 7;
+      const newBubbleFreeze = bubbleFlowFreezeCount + 1;
 
-      setBubbleFlowPearls(newPearls);
-      setBubbleFlowFreezeCount(newFreeze);
-      bubbleFlowSaveAll(newPearls, bubbleFlowExtraLives, newFreeze);
+      setBubbleFlowPearls(newBubblePearls);
+      setBubbleFlowFreezeCount(newBubbleFreeze);
+      bubbleFlowSaveAll(newBubblePearls, bubbleFlowExtraLives, newBubbleFreeze);
     }
   };
 
@@ -126,20 +126,22 @@ const PibboBubbleFlowShop = () => {
               </View>
             </View>
 
-            <PibboBubbleFlowButton
-              btnText="EXCHANGE"
-              buttonWidth="100%"
-              buttonHeight={55}
+            <TouchableOpacity
               onPress={bubbleFlowBuyLife}
               disabled={bubbleFlowPearls < 5}
-              buttonColors={
-                bubbleFlowPearls < 5 ? ['#606060', '#606060'] : undefined
-              }
-              buttonBorders={
-                bubbleFlowPearls < 5 ? ['#606060', '#606060'] : undefined
-              }
-              buttonTextColor={bubbleFlowPearls < 5 ? '#FFFFFF75' : undefined}
-            />
+              activeOpacity={0.6}
+            >
+              <ImageBackground
+                source={
+                  bubbleFlowPearls < 5
+                    ? require('../../assets/images/exchangeButtonDisabled.png')
+                    : require('../../assets/images/exchangeButton.png')
+                }
+                style={styles.bubbleflowbtn}
+              >
+                <Text style={styles.bubbleflowbtntext}>EXCHANGE</Text>
+              </ImageBackground>
+            </TouchableOpacity>
           </View>
         </PibboBubbleFlowGradientContainer>
 
@@ -168,20 +170,22 @@ const PibboBubbleFlowShop = () => {
               </View>
             </View>
 
-            <PibboBubbleFlowButton
-              btnText="EXCHANGE"
-              buttonWidth="100%"
-              buttonHeight={55}
+            <TouchableOpacity
               onPress={bubbleFlowBuyFreeze}
               disabled={bubbleFlowPearls < 7}
-              buttonColors={
-                bubbleFlowPearls < 7 ? ['#606060', '#606060'] : undefined
-              }
-              buttonBorders={
-                bubbleFlowPearls < 7 ? ['#606060', '#606060'] : undefined
-              }
-              buttonTextColor={bubbleFlowPearls < 7 ? '#FFFFFF75' : undefined}
-            />
+              activeOpacity={0.6}
+            >
+              <ImageBackground
+                source={
+                  bubbleFlowPearls < 7
+                    ? require('../../assets/images/exchangeButtonDisabled.png')
+                    : require('../../assets/images/exchangeButton.png')
+                }
+                style={styles.bubbleflowbtn}
+              >
+                <Text style={styles.bubbleflowbtntext}>EXCHANGE</Text>
+              </ImageBackground>
+            </TouchableOpacity>
           </View>
         </PibboBubbleFlowGradientContainer>
       </View>
@@ -278,6 +282,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
+  },
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
+  },
+  bubbleflowbtn: {
+    width: 327,
+    height: 71,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

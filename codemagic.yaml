@@ -1,19 +1,19 @@
 workflows:
   ios-workflow:
-    name: Pibbo Bubble Flow
+    name: Ploppo Color Flow
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: PibboBubbleFlowNewAPIKey
+      app_store_connect: PloppoColorFlowAPIKey
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.PibboBubbleFlowNew
+        bundle_identifier: com.ploppo.color.flow
       vars:
-        BUNDLE_ID: com.PibboBubbleFlowNew
+        BUNDLE_ID: com.ploppo.color.flow
         XCODE_WORKSPACE: PibboBubbleFlow.xcworkspace
         XCODE_SCHEME: PibboBubbleFlow
-        APP_STORE_APPLE_ID: 6755676850
+        APP_STORE_APPLE_ID: 6756374343
     scripts:
       - name: Install npm dependencies
         script: |
@@ -44,4 +44,4 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_app_store: true
-        copyright: Pibbo Bubble Flow 2025
+        copyright: Ploppo Color Flow 2025

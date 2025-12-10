@@ -1,21 +1,23 @@
 import { createStackNavigator } from '@react-navigation/stack';
-import PibboBubbleFlowEntry from '../Pibbobubblescrns/PibboBubbleFlowEntry';
-import PibboBubbleFlowIntroduce from '../Pibbobubblescrns/PibboBubbleFlowIntroduce';
-import PibboBubbleFlowRules from '../Pibbobubblescrns/PibboBubbleFlowRules';
-import PibboBubbleFlowAbout from '../Pibbobubblescrns/PibboBubbleFlowAbout';
-import PibboBubbleFlowSettings from '../Pibbobubblescrns/PibboBubbleFlowSettings';
-import PibboBubbleFlowLevels from '../Pibbobubblescrns/PibboBubbleFlowLevels';
-import PibboBubbleFlowGame from '../Pibbobubblescrns/PibboBubbleFlowGame';
-import PibboBubbleFlowShop from '../Pibbobubblescrns/PibboBubbleFlowShop';
+import PibboBubbleFlowEntry from '../Ploppocolorflowscrns/PibboBubbleFlowEntry';
+import PibboBubbleFlowIntroduce from '../Ploppocolorflowscrns/PibboBubbleFlowIntroduce';
+import PibboBubbleFlowRules from '../Ploppocolorflowscrns/PibboBubbleFlowRules';
+import PibboBubbleFlowAbout from '../Ploppocolorflowscrns/PibboBubbleFlowAbout';
+import PibboBubbleFlowSettings from '../Ploppocolorflowscrns/PibboBubbleFlowSettings';
+import PibboBubbleFlowLevels from '../Ploppocolorflowscrns/PibboBubbleFlowLevels';
+import PibboBubbleFlowGame from '../Ploppocolorflowscrns/PibboBubbleFlowGame';
+import PibboBubbleFlowShop from '../Ploppocolorflowscrns/PibboBubbleFlowShop';
+import CustomBubbleLoader from '../Ploppocolorflowcmpnts/CustomBubbleLoader';
 
 const Stack = createStackNavigator();
 
 const PibboBubbleFlowAppNav = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="CustomBubbleLoader" component={CustomBubbleLoader} />
       <Stack.Screen
-        name="PibboBubbleFlowIntroduc"
-        component={PibboBubbleFlowIntroduc}
+        name="PibboBubbleFlowIntroduce"
+        component={PibboBubbleFlowIntroduce}
       />
       <Stack.Screen
         name="PibboBubbleFlowEntry"

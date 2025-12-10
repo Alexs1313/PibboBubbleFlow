@@ -4,12 +4,13 @@ import {
   ImageBackground,
   ScrollView,
   StyleSheet,
+  Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
+import { useStore } from '../Ploppocolorflowsstr/pibboBubbleFlowMusicContext';
 import { useCallback, useEffect, useState } from 'react';
 import Sound from 'react-native-sound';
 
@@ -48,25 +49,29 @@ const PibboBubbleFlowEntry = () => {
       });
     }
 
-    const trackPath = bubbleFlowTracks[index];
+    const bubbleTrackPath = bubbleFlowTracks[index];
 
-    const newPartyDareSound = new Sound(trackPath, Sound.MAIN_BUNDLE, error => {
-      if (error) {
-        console.log('Error', error);
-        return;
-      }
-
-      newPartyDareSound.play(success => {
-        if (success) {
-          setBubbleFlowTrackIndex(
-            prevIndex => (prevIndex + 1) % bubbleFlowTracks.length,
-          );
-        } else {
-          console.log('Error ');
+    const newBubbleGameSound = new Sound(
+      bubbleTrackPath,
+      Sound.MAIN_BUNDLE,
+      error => {
+        if (error) {
+          console.log('Error', error);
+          return;
         }
-      });
-      setSound(newPartyDareSound);
-    });
+
+        newBubbleGameSound.play(success => {
+          if (success) {
+            setBubbleFlowTrackIndex(
+              prevIndex => (prevIndex + 1) % bubbleFlowTracks.length,
+            );
+          } else {
+            console.log('Error ');
+          }
+        });
+        setSound(newBubbleGameSound);
+      },
+    );
   };
 
   useFocusEffect(
@@ -77,7 +82,7 @@ const PibboBubbleFlowEntry = () => {
   );
 
   useEffect(() => {
-    const setVolumeMusic = async () => {
+    const setVolumeGameMusic = async () => {
       try {
         const bubbleFlowMusicValue = await AsyncStorage.getItem(
           'bubbleflowbgmusic',
@@ -93,7 +98,7 @@ const PibboBubbleFlowEntry = () => {
       }
     };
 
-    setVolumeMusic();
+    setVolumeGameMusic();
   }, [sound]);
 
   useEffect(() => {
@@ -139,40 +144,73 @@ const PibboBubbleFlowEntry = () => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.bubbleflowContainer}>
-          <Image
-            source={require('../../assets/images/bubbleflowhomelogo.png')}
-          />
+          <Image source={require('../../assets/images/homeLogo.png')} />
 
-          <PibboBubbleFlowButton
-            btnText={'levels'}
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate('PibboBubbleFlowLevels');
             }}
-          />
-          <PibboBubbleFlowButton
-            btnText={'GAME RULES'}
+            activeOpacity={0.6}
+          >
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={styles.bubbleflowbtn}
+            >
+              <Text style={styles.bubbleflowbtntext}>LEVELS</Text>
+            </ImageBackground>
+          </TouchableOpacity>
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate('PibboBubbleFlowRules');
             }}
-          />
-          <PibboBubbleFlowButton
-            btnText={'shop'}
+            activeOpacity={0.6}
+          >
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={styles.bubbleflowbtn}
+            >
+              <Text style={styles.bubbleflowbtntext}>GAME RULES</Text>
+            </ImageBackground>
+          </TouchableOpacity>
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate('PibboBubbleFlowShop');
             }}
-          />
-          <PibboBubbleFlowButton
-            btnText={'settings'}
+            activeOpacity={0.6}
+          >
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={styles.bubbleflowbtn}
+            >
+              <Text style={styles.bubbleflowbtntext}>EXCHANGER</Text>
+            </ImageBackground>
+          </TouchableOpacity>
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate('PibboBubbleFlowSettings');
             }}
-          />
-          <PibboBubbleFlowButton
-            btnText={'about'}
+            activeOpacity={0.6}
+          >
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={styles.bubbleflowbtn}
+            >
+              <Text style={styles.bubbleflowbtntext}>SETTINGS</Text>
+            </ImageBackground>
+          </TouchableOpacity>
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate('PibboBubbleFlowAbout');
             }}
-          />
+            activeOpacity={0.6}
+          >
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={styles.bubbleflowbtn}
+            >
+              <Text style={styles.bubbleflowbtntext}>ABOUT</Text>
+            </ImageBackground>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </ImageBackground>
@@ -186,6 +224,18 @@ const styles = StyleSheet.create({
     padding: 23,
     paddingTop: height * 0.08,
     gap: 20,
+  },
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
+  },
+  bubbleflowbtn: {
+    width: 206,
+    height: 87,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

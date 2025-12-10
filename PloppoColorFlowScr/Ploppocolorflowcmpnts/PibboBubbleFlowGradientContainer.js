@@ -22,7 +22,7 @@ const PibboBubbleFlowGradientContainer = ({
           style={{
             borderRadius: innerBorders,
             margin: 4,
-            backgroundColor: '#CAE9F3CC',
+            backgroundColor: '#FFFFFF',
           }}
         >
           {children}

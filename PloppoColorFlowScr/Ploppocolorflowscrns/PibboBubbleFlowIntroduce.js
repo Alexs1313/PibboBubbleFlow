@@ -4,19 +4,19 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
-import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
+import PibboBubbleFlowGradientContainer from '../Ploppocolorflowcmpnts/PibboBubbleFlowGradientContainer';
 
 const { height } = Dimensions.get('window');
 
 const bubbleFlowIntroduceBgs = [
-  require('../../assets/images/bubbleflowbgon1.png'),
-  require('../../assets/images/bubbleflowbgon2.png'),
-  require('../../assets/images/bubbleflowbgon3.png'),
+  require('../../assets/images/bgwelcomeFirst.png'),
+  require('../../assets/images/bgwelcomeSecond.png'),
+  require('../../assets/images/bgwelcomeThird.png'),
 ];
 
 const PibboBubbleFlowIntroduce = () => {
@@ -24,11 +24,9 @@ const PibboBubbleFlowIntroduce = () => {
   const navigation = useNavigation();
 
   const handleNextBubbleSlide = () => {
-    if (currentBubbleSlide < 2) {
-      setCurrentBubbleSlide(currentBubbleSlide + 1);
-    } else {
-      navigation.replace('PibboBubbleFlowEntry');
-    }
+    currentBubbleSlide < 2
+      ? setCurrentBubbleSlide(currentBubbleSlide + 1)
+      : navigation.replace('PibboBubbleFlowEntry');
   };
 
   return (
@@ -63,17 +61,25 @@ Play calmly and control your flow.`}
             </View>
           </PibboBubbleFlowGradientContainer>
 
-          <PibboBubbleFlowButton
-            btnText={
-              currentBubbleSlide === 0
-                ? 'continue'
-                : currentBubbleSlide === 1
-                ? 'Okay!'
-                : 'start'
-            }
-            onPress={handleNextBubbleSlide}
-            buttonWidth={'60%'}
-          />
+          <TouchableOpacity onPress={handleNextBubbleSlide}>
+            <ImageBackground
+              source={require('../../assets/images/customWelcomBtn.png')}
+              style={{
+                width: 206,
+                height: 87,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <Text style={styles.bubbleflowbtntext}>
+                {currentBubbleSlide === 0
+                  ? 'CONTINUE'
+                  : currentBubbleSlide === 1
+                  ? 'GOOD'
+                  : 'START'}
+              </Text>
+            </ImageBackground>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </ImageBackground>
@@ -103,6 +109,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#570FB8',
     fontFamily: 'Solway-Medium',
+  },
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
   },
 });
 

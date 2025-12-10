@@ -1,6 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-
-import PibboBubbleFlowButton from '../Pibbobubblecmpnts/PibboBubbleFlowButton';
 import {
   useFocusEffect,
   useNavigation,
@@ -23,8 +21,8 @@ import {
   ScrollView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PibboBubbleFlowGradientContainer from '../Pibbobubblecmpnts/PibboBubbleFlowGradientContainer';
-import { useStore } from '../Pibbobubblemsstr/pibboBubbleFlowMusicContext';
+import PibboBubbleFlowGradientContainer from '../Ploppocolorflowcmpnts/PibboBubbleFlowGradientContainer';
+import { useStore } from '../Ploppocolorflowsstr/pibboBubbleFlowMusicContext';
 import Orientation from 'react-native-orientation-locker';
 import { BlurView } from '@react-native-community/blur';
 import {
@@ -37,7 +35,7 @@ import {
   bubbleFlowStaticHeart,
   bubbleFlowStaticHeartGray,
   bubbleFlowStaticClock,
-} from '../Pibbobubbledta/pibboBubbleFlowGameData';
+} from '../Ploppocolorflowdt/pibboBubbleFlowGameData';
 
 const { height, width } = Dimensions.get('window');
 
@@ -68,7 +66,7 @@ const PibboBubbleFlowGame = () => {
   );
 
   useEffect(() => {
-    const loadData = async () => {
+    const loadSavedData = async () => {
       const savedPearls = await AsyncStorage.getItem('pibbo_pearls');
       if (savedPearls) setBubbleFlowPearls(Number(savedPearls));
 
@@ -79,20 +77,20 @@ const PibboBubbleFlowGame = () => {
       if (savedFreeze) setBubbleFlowFreezeItems(Number(savedFreeze));
     };
 
-    loadData();
+    loadSavedData();
   }, []);
 
   useEffect(() => {
     if (bubbleFlowPaused || bubbleFlowGameOver || bubbleFlowWin) return;
 
-    const interval = setInterval(() => {
+    const gameInterval = setInterval(() => {
       setBubbleFlowTimer(t => {
         if (t === 1) setBubbleFlowGameOver(true);
         return t - 1;
       });
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => clearInterval(gameInterval);
   }, [bubbleFlowPaused, bubbleFlowGameOver, bubbleFlowWin]);
 
   useEffect(() => {
@@ -107,7 +105,7 @@ const PibboBubbleFlowGame = () => {
   }, [bubbleFlowPaused, bubbleFlowGameOver, bubbleFlowWin]);
 
   const bubbleFlowSpawnBubble = () => {
-    const id = Math.random().toString();
+    const bubbleId = Math.random().toString();
     const animatedY = new Animated.Value(-120);
 
     const bubbleFlowSizes = [75, 90, 110];
@@ -117,23 +115,22 @@ const PibboBubbleFlowGame = () => {
     const scale = new Animated.Value(0);
     const randomX = Math.random() * (width - bubbleFlowSize - 10);
 
-    let type;
+    let bubbleType;
     const chance = Math.random();
-    if (chance < 0.8) type = 'good';
-    else if (chance < 0.93) type = 'pearl';
-    else type = 'bad';
-
+    if (chance < 0.8) bubbleType = 'good';
+    else if (chance < 0.93) bubbleType = 'pearl';
+    else bubbleType = 'bad';
     const bubble = {
-      id,
+      id: bubbleId,
       x: randomX,
       y: animatedY,
       scale,
-      type,
+      bubbleType,
       size: bubbleFlowSize,
       image:
-        type === 'good'
+        bubbleType === 'good'
           ? bubbleFlowLevelBubbles[level]
-          : type === 'pearl'
+          : bubbleType === 'pearl'
           ? bubbleFlowPearlBubble
           : bubbleFlowBadBubble,
     };
@@ -152,17 +149,16 @@ const PibboBubbleFlowGame = () => {
       duration: 2500,
       easing: Easing.linear,
       useNativeDriver: false,
-    }).start(() => bubbleFlowRemoveBubble(id));
+    }).start(() => bubbleFlowRemoveBubble(bubbleId));
   };
 
-  const bubbleFlowRemoveBubble = id => {
-    setBubbleFlowTargets(prev => prev.filter(b => b.id !== id));
+  const bubbleFlowRemoveBubble = bubbleId => {
+    setBubbleFlowTargets(prev => prev.filter(b => b.id !== bubbleId));
   };
 
-  const bubbleFlowOnTapBubble = (id, type) => {
-    bubbleFlowRemoveBubble(id);
-
-    if (type === 'good') {
+  const bubbleFlowOnTapBubble = (bubbleId, bubbleType) => {
+    bubbleFlowRemoveBubble(bubbleId);
+    if (bubbleType === 'good') {
       setBubbleFlowGoodCount(c => {
         const newVal = c + 1;
         if (newVal >= bubbleFlowNeededCount[level]) setBubbleFlowWin(true);
@@ -170,11 +166,11 @@ const PibboBubbleFlowGame = () => {
       });
     }
 
-    if (type === 'pearl') {
+    if (bubbleType === 'pearl') {
       setBubbleFlowLevelPearls(p => p + 1);
     }
 
-    if (type === 'bad') {
+    if (bubbleType === 'bad') {
       if (isEnabledBubbleFlowVibration) Vibration.vibrate(200);
       setBubbleFlowLives(l => {
         const newVal = l - 1;
@@ -186,18 +182,18 @@ const PibboBubbleFlowGame = () => {
 
   const bubbleFlowUseExtraLife = async () => {
     if (bubbleFlowExtraLives > 0 && bubbleFlowLives < 3) {
-      const newVal = bubbleFlowExtraLives - 1;
-      setBubbleFlowExtraLives(newVal);
+      const newBubbleVal = bubbleFlowExtraLives - 1;
+      setBubbleFlowExtraLives(newBubbleVal);
       setBubbleFlowLives(l => l + 1);
-      await AsyncStorage.setItem('pibbo_extralife', String(newVal));
+      await AsyncStorage.setItem('pibbo_extralife', String(newBubbleVal));
     }
   };
 
   const bubbleFlowUseFreeze = async () => {
     if (bubbleFlowFreezeItems > 0) {
-      const newVal = bubbleFlowFreezeItems - 1;
-      setBubbleFlowFreezeItems(newVal);
-      await AsyncStorage.setItem('pibbo_freeze', String(newVal));
+      const newBubbleVal = bubbleFlowFreezeItems - 1;
+      setBubbleFlowFreezeItems(newBubbleVal);
+      await AsyncStorage.setItem('pibbo_freeze', String(newBubbleVal));
       setBubbleFlowTimer(t => t + 3);
     }
   };
@@ -217,14 +213,12 @@ const PibboBubbleFlowGame = () => {
   useEffect(() => {
     if (!bubbleFlowWin) return;
 
-    const totalPearls = bubbleFlowPearls + bubbleFlowLevelPearls;
+    const totalCollectedPearls = bubbleFlowPearls + bubbleFlowLevelPearls;
 
-    // сначала сохраняем в AsyncStorage — это асинхронно и не влияет на рендер
-    AsyncStorage.setItem('pibbo_pearls', String(totalPearls));
+    AsyncStorage.setItem('pibbo_pearls', String(totalCollectedPearls));
     AsyncStorage.setItem('pibbo_opened_level', String(level + 1));
 
-    // обновляем лишь один раз
-    setBubbleFlowPearls(totalPearls);
+    setBubbleFlowPearls(totalCollectedPearls);
   }, [bubbleFlowWin]);
 
   const bubbleFlowHandleShareResult = async () => {
@@ -346,7 +340,7 @@ const PibboBubbleFlowGame = () => {
               ]}
             >
               <TouchableOpacity
-                onPress={() => bubbleFlowOnTapBubble(b.id, b.type)}
+                onPress={() => bubbleFlowOnTapBubble(b.id, b.bubbleType)}
               >
                 <Image
                   source={b.image}
@@ -410,28 +404,43 @@ const PibboBubbleFlowGame = () => {
               <View style={styles.modalBox}>
                 <Text style={styles.modalText}>PAUSE</Text>
 
-                <PibboBubbleFlowButton
-                  btnText="CONTINUE"
+                <TouchableOpacity
                   onPress={() => setBubbleFlowPaused(false)}
-                  buttonWidth="63%"
-                  buttonHeight={70}
-                />
-
-                <PibboBubbleFlowButton
-                  btnText="RESTART"
+                  activeOpacity={0.6}
+                >
+                  <ImageBackground
+                    source={require('../../assets/images/customWelcomBtn.png')}
+                    style={styles.bubbleflowbtn}
+                  >
+                    <Text style={styles.bubbleflowbtntext}>CONTINUE</Text>
+                  </ImageBackground>
+                </TouchableOpacity>
+                <TouchableOpacity
                   onPress={bubbleFlowRestartLevel}
-                  buttonWidth="63%"
-                  buttonHeight={70}
-                />
+                  activeOpacity={0.6}
+                >
+                  <ImageBackground
+                    source={require('../../assets/images/customWelcomBtn.png')}
+                    style={styles.bubbleflowbtn}
+                  >
+                    <Text style={styles.bubbleflowbtntext}>RESTART</Text>
+                  </ImageBackground>
+                </TouchableOpacity>
               </View>
             </PibboBubbleFlowGradientContainer>
             <View style={styles.bubbleFlowModalHomeSpacer} />
-            <PibboBubbleFlowButton
-              btnText="HOME"
+
+            <TouchableOpacity
               onPress={() => navigation.popToTop()}
-              buttonWidth="48%"
-              buttonHeight={70}
-            />
+              activeOpacity={0.6}
+            >
+              <ImageBackground
+                source={require('../../assets/images/customWelcomBtn.png')}
+                style={styles.bubbleflowbtn}
+              >
+                <Text style={styles.bubbleflowbtntext}>HOME</Text>
+              </ImageBackground>
+            </TouchableOpacity>
           </View>
         )}
 
@@ -446,21 +455,32 @@ const PibboBubbleFlowGame = () => {
                   You failed the level, try again!
                 </Text>
 
-                <PibboBubbleFlowButton
-                  btnText="TRY AGAIN"
+                <TouchableOpacity
                   onPress={bubbleFlowRestartLevel}
-                  buttonWidth="60%"
-                  buttonHeight={70}
-                />
+                  activeOpacity={0.6}
+                >
+                  <ImageBackground
+                    source={require('../../assets/images/customWelcomBtn.png')}
+                    style={styles.bubbleflowbtn}
+                  >
+                    <Text style={styles.bubbleflowbtntext}>TRY AGAIN</Text>
+                  </ImageBackground>
+                </TouchableOpacity>
               </View>
             </PibboBubbleFlowGradientContainer>
             <View style={styles.bubbleFlowGameOverHomeSpacer} />
-            <PibboBubbleFlowButton
-              btnText="HOME"
+
+            <TouchableOpacity
               onPress={() => navigation.goBack()}
-              buttonWidth="46%"
-              buttonHeight={70}
-            />
+              activeOpacity={0.6}
+            >
+              <ImageBackground
+                source={require('../../assets/images/customWelcomBtn.png')}
+                style={styles.bubbleflowbtn}
+              >
+                <Text style={styles.bubbleflowbtntext}>HOME</Text>
+              </ImageBackground>
+            </TouchableOpacity>
           </View>
         )}
 
@@ -476,30 +496,44 @@ const PibboBubbleFlowGame = () => {
                   Share your achievement with your friends!
                 </Text>
                 <View style={styles.bubbleFlowShareRow}>
-                  <PibboBubbleFlowButton
-                    btnText="SHARE"
+                  <TouchableOpacity
                     onPress={bubbleFlowHandleShareResult}
-                    buttonWidth="42%"
-                    buttonColors={['#FC5EB6', '#D058D0', '#944DD4', '#3B43CB']}
-                    buttonHeight={70}
-                    buttonTextColor="#fff"
-                  />
-                  <PibboBubbleFlowButton
-                    btnText="LEVELS"
+                    activeOpacity={0.6}
+                  >
+                    <ImageBackground
+                      source={require('../../assets/images/customShareBtn.png')}
+                      style={styles.bubbleflowsmallbtn}
+                    >
+                      <Text style={styles.bubbleflowbtntext}>SHARE</Text>
+                    </ImageBackground>
+                  </TouchableOpacity>
+                  <TouchableOpacity
                     onPress={() => navigation.goBack()}
-                    buttonWidth="42%"
-                    buttonHeight={70}
-                  />
+                    activeOpacity={0.6}
+                  >
+                    <ImageBackground
+                      source={require('../../assets/images/customLevelsBtn.png')}
+                      style={styles.bubbleflowsmallbtn}
+                    >
+                      <Text style={styles.bubbleflowbtntext}>LEVELS</Text>
+                    </ImageBackground>
+                  </TouchableOpacity>
                 </View>
               </View>
             </PibboBubbleFlowGradientContainer>
             <View style={styles.bubbleFlowWinHomeSpacer} />
-            <PibboBubbleFlowButton
-              btnText="Home"
+
+            <TouchableOpacity
               onPress={() => navigation.popToTop()}
-              buttonWidth="42%"
-              buttonHeight={70}
-            />
+              activeOpacity={0.6}
+            >
+              <ImageBackground
+                source={require('../../assets/images/customWelcomBtn.png')}
+                style={styles.bubbleflowbtn}
+              >
+                <Text style={styles.bubbleflowbtntext}>HOME</Text>
+              </ImageBackground>
+            </TouchableOpacity>
           </View>
         )}
       </ScrollView>
@@ -681,6 +715,26 @@ const styles = StyleSheet.create({
   },
   bubbleFlowWinHomeSpacer: {
     height: 20,
+  },
+  bubbleflowbtntext: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Solway-ExtraBold',
+    textAlign: 'center',
+  },
+  bubbleflowbtn: {
+    width: 206,
+    height: 87,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+  },
+  bubbleflowsmallbtn: {
+    width: 143,
+    height: 69,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
   },
 });
 
